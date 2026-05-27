@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --city-bg: #0a0e1a;
+  --city-surface: #111827;
+  --city-border: #1f2937;
+  --city-accent: #22d3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--city-bg);
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Fire animation */
+@keyframes flicker {
+  0%   { transform: scaleY(1)   scaleX(1)   translateY(0); opacity: 1; }
+  25%  { transform: scaleY(1.1) scaleX(0.95) translateY(-1px); opacity: 0.95; }
+  50%  { transform: scaleY(0.9) scaleX(1.05) translateY(1px); opacity: 1; }
+  75%  { transform: scaleY(1.15) scaleX(0.9) translateY(-2px); opacity: 0.9; }
+  100% { transform: scaleY(1)   scaleX(1)   translateY(0); opacity: 1; }
+}
+
+.fire-anim {
+  animation: flicker 0.25s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Scaffolding pulse */
+@keyframes scaffoldPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+.scaffold-anim {
+  animation: scaffoldPulse 1s ease-in-out infinite;
+}
+
+/* Building window glow */
+@keyframes windowGlow {
+  0%, 100% { opacity: 0.7; }
+  50%       { opacity: 1; }
+}
+.window-glow {
+  animation: windowGlow 3s ease-in-out infinite;
+}
+
+/* District blackout pulse */
+@keyframes blackoutPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.8); }
+  50%       { box-shadow: 0 0 0 6px rgba(239,68,68,0.0); }
+}
+.blackout-pulse {
+  animation: blackoutPulse 1.5s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 2px; }
+
+/* Canvas tooltip */
+.node-tooltip {
+  pointer-events: none;
+  position: absolute;
+  z-index: 100;
+  background: rgba(17,24,39,0.97);
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 220px;
+  font-size: 12px;
+  backdrop-filter: blur(4px);
+}
+
+/* Isometric grid lines */
+.iso-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - MOCK_MODE=${MOCK_MODE:-false}
+      - POLL_INTERVAL=5
+    volumes:
+      - ${HOME}/.kube:/root/.kube:ro
+    networks:
+      - kubecity
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - kubecity
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=development
+      - BACKEND_HOST=backend
+
+networks:
+  kubecity:
+    driver: bridge
